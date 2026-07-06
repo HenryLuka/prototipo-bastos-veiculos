@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: './', // Ensures relative paths for assets so it works on GitHub Pages in any sub-folder
+  base: '/prototipo-bastos-veiculos/', // Ensures correct paths for GitHub Pages
 });
