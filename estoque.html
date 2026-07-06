@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="https://bastosveiculos.com.br/assets/img/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bastos Veículos | Nosso Estoque</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar" style="position: relative; background: rgba(0,0,0,0.9);">
+      <div class="container navbar-container">
+        <a href="/" class="logo">
+          <img src="/logo.png" alt="Bastos Veículos">
+        </a>
+        
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/sobre.html">Sobre</a>
+          <a href="/estoque.html" class="active">Veículos</a>
+          <a href="/ficha-cadastral.html">Ficha Cadastral</a>
+          <a href="/contato.html">Contato</a>
+        </nav>
+        
+        <div class="nav-actions">
+          <a href="/contato.html" class="btn btn-outline">Fale Conosco</a>
+        </div>
+        
+        <button class="mobile-menu-btn" aria-label="Abrir Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+      <button class="close-menu-btn" aria-label="Fechar Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <nav class="mobile-nav-links">
+        <a href="/">Home</a>
+        <a href="/sobre.html">Sobre</a>
+        <a href="/estoque.html" class="active">Veículos</a>
+        <a href="/ficha-cadastral.html">Ficha Cadastral</a>
+        <a href="/contato.html">Contato</a>
+      </nav>
+    </div>
+
+    <main>
+      <!-- Search & Filters -->
+      <section class="filters-section premium-filters" style="margin-top: -60px; padding-top: 100px;">
+        <div class="container">
+          <div class="filters-container glass-panel">
+            <!-- Brands Row -->
+            <div class="brands-row">
+              <label class="brand-btn active">
+                <input type="radio" name="marca" value="hyundai" checked>
+                <img src="https://bastosveiculos.com.br/assets/img/brand/hyundai.png" alt="Hyundai">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="vw">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/volkswagen.png" alt="VW">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="chery">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/chery.png" alt="Chery">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="renault">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/renault.png" alt="Renault">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="nissan">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/nissan.png" alt="Nissan">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="honda">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/honda.png" alt="Honda">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="peugeot">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/peugeot.png" alt="Peugeot">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="fiat">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/fiat.png" alt="Fiat">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="mitsubishi">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/mitsubishi.png" alt="Mitsubishi">
+              </label>
+              <label class="brand-btn">
+                <input type="radio" name="marca" value="chevrolet">
+                <img src="https://bastosveiculos.com.br/assets/img/brand/chevrolet.png" alt="Chevrolet">
+              </label>
+            </div>
+            
+            <!-- Inputs Row -->
+            <form class="search-form-row premium-inputs">
+              <div class="filter-col flex-2">
+                <label>Modelo</label>
+                <div class="select-wrapper">
+                  <select class="premium-select"><option>Qualquer modelo</option></select>
+                </div>
+              </div>
+              <div class="filter-col">
+                <label>Ano De</label>
+                <div class="select-wrapper">
+                  <select class="premium-select"><option>Selecione</option></select>
+                </div>
+              </div>
+              <div class="filter-col">
+                <label>Ano Até</label>
+                <div class="select-wrapper">
+                  <select class="premium-select"><option>Selecione</option></select>
+                </div>
+              </div>
+              <div class="filter-col">
+                <label>Preço De</label>
+                <div class="select-wrapper">
+                  <select class="premium-select"><option>Selecione</option></select>
+                </div>
+              </div>
+              <div class="filter-col">
+                <label>Preço Até</label>
+                <div class="select-wrapper">
+                  <select class="premium-select"><option>Selecione</option></select>
+                </div>
+              </div>
+              <div class="filter-col btn-col">
+                <button type="submit" class="btn btn-search-premium">
+                  <span>Buscar</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventory -->
+      <section id="estoque" class="inventory">
+        <div class="container">
+          <div class="section-header" style="justify-content: center; text-align: center;">
+            <h2>Estoque <span class="text-white">Completo</span></h2>
+          </div>
+             <div class="car-grid">
+            <!-- Car Card 1 -->
+            <article class="car-card" onclick="window.location.href='/veiculo.html'" style="cursor: pointer;">
+              <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=800" alt="Carro">
+                <span class="car-year">2022/2023</span>
+              </div>
+              <div class="car-content">
+                <h3 class="car-title">Porsche 911 Carrera</h3>
+                <p class="car-version">3.0 H6 BITURBO GASOLINA CABRIOLET</p>
+                <div class="car-features">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 12.000 km</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Automático</span>
+                </div>
+                <div class="car-footer">
+                  <div class="car-price">R$ 890.000</div>
+                  <a href="/veiculo.html" class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Car Card 2 -->
+            <article class="car-card" onclick="window.location.href='/veiculo.html'" style="cursor: pointer;">
+              <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800" alt="Carro">
+                <span class="car-year">2021/2022</span>
+              </div>
+              <div class="car-content">
+                <h3 class="car-title">BMW 320i M Sport</h3>
+                <p class="car-version">2.0 16V TURBO ACTIVE FLEX 4P</p>
+                <div class="car-features">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 34.500 km</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Automático</span>
+                </div>
+                <div class="car-footer">
+                  <div class="car-price">R$ 275.900</div>
+                  <a href="/veiculo.html" class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Car Card 3 -->
+            <article class="car-card" onclick="window.location.href='/veiculo.html'" style="cursor: pointer;">
+              <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1550133730-695473e5ea47?auto=format&fit=crop&q=80&w=800" alt="Carro">
+                <span class="car-year">2020/2020</span>
+              </div>
+              <div class="car-content">
+                <h3 class="car-title">Mercedes-Benz C 300</h3>
+                <p class="car-version">2.0 SPORT GASOLINA 4P AUTOMÁTICO</p>
+                <div class="car-features">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 45.000 km</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Automático</span>
+                </div>
+                <div class="car-footer">
+                  <div class="car-price">R$ 289.000</div>
+                  <a href="/veiculo.html" class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+              </div>
+            </article>
+            
+            <!-- Car Card 4 -->
+            <article class="car-card" onclick="window.location.href='/veiculo.html'" style="cursor: pointer;">
+              <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=800" alt="Carro">
+                <span class="car-year">2023/2023</span>
+              </div>
+              <div class="car-content">
+                <h3 class="car-title">VW Nivus Highline</h3>
+                <p class="car-version">1.0 200 TSI FLEX AUTOMÁTICO</p>
+                <div class="car-features">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 5.000 km</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Automático</span>
+                </div>
+                <div class="car-footer">
+                  <div class="car-price">R$ 138.900</div>
+                  <a href="/veiculo.html" class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Car Card 5 -->
+            <article class="car-card" onclick="window.location.href='/veiculo.html'" style="cursor: pointer;">
+              <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&q=80&w=800" alt="Carro">
+                <span class="car-year">2022/2023</span>
+              </div>
+              <div class="car-content">
+                <h3 class="car-title">Range Rover Evoque</h3>
+                <p class="car-version">2.0 P250 FLEX SE AUTOMÁTICO</p>
+                <div class="car-features">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 21.000 km</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Automático</span>
+                </div>
+                <div class="car-footer">
+                  <div class="car-price">R$ 349.900</div>
+                  <a href="/veiculo.html" class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Car Card 6 -->
+            <article class="car-card" onclick="window.location.href='/veiculo.html'" style="cursor: pointer;">
+              <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800" alt="Carro">
+                <span class="car-year">2023/2024</span>
+              </div>
+              <div class="car-content">
+                <h3 class="car-title">Audi Q5</h3>
+                <p class="car-version">2.0 TFSI GASOLINA PRESTIGE S TRONIC</p>
+                <div class="car-features">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 8.500 km</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Automático</span>
+                </div>
+                <div class="car-footer">
+                  <div class="car-price">R$ 385.000</div>
+                  <a href="/veiculo.html" class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+              </div>
+            </article>
+            
+            <!-- Car Card 7 -->
+            <article class="car-card" onclick="window.location.href='/veiculo.html'" style="cursor: pointer;">
+              <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=800" alt="Carro">
+                <span class="car-year">2022/2022</span>
+              </div>
+              <div class="car-content">
+                <h3 class="car-title">Jeep Compass</h3>
+                <p class="car-version">1.3 T270 TURBO FLEX LIMITED AUTOMÁTICO</p>
+                <div class="car-features">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 28.000 km</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Automático</span>
+                </div>
+                <div class="car-footer">
+                  <div class="car-price">R$ 168.900</div>
+                  <a href="/veiculo.html" class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Car Card 8 -->
+            <article class="car-card" onclick="window.location.href='/veiculo.html'" style="cursor: pointer;">
+              <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1559404286-9a29a00a297e?auto=format&fit=crop&q=80&w=800" alt="Carro">
+                <span class="car-year">2023/2023</span>
+              </div>
+              <div class="car-content">
+                <h3 class="car-title">Toyota Hilux</h3>
+                <p class="car-version">2.8 D-4D TURBO DIESEL SRX 4X4 AUTOMÁTICO</p>
+                <div class="car-features">
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 15.000 km</span>
+                  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Automático</span>
+                </div>
+                <div class="car-footer">
+                  <div class="car-price">R$ 295.000</div>
+                  <a href="/veiculo.html" class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-minimal">
+          <div class="footer-brand">
+            <img src="/logo.png" alt="Bastos Veículos" style="height: 48px; filter: brightness(0) invert(1);">
+            <p>Tradição e credibilidade no mercado automobilístico. O seu próximo carro está aqui.</p>
+          </div>
+          <div class="footer-social-minimal">
+            <a href="#" class="icon-ig" title="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="#" class="icon-fb" title="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#" class="icon-wa" title="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+          </div>
+        </div>
+        
+        <div class="footer-bottom-bar">
+          <nav class="footer-nav">
+            <a href="/">HOME</a>
+            <a href="/sobre.html">SOBRE</a>
+            <a href="/estoque.html">VEÍCULOS</a>
+            <a href="/ficha-cadastral.html">FICHA CADASTRAL</a>
+            <a href="/contato.html">CONTATO</a>
+          </nav>
+          <p>Bastos Veículos © 2026 - Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Social Bar -->
+    <div class="floating-social-sidebar">
+      <a href="#" class="side-ig" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+      <a href="#" class="side-fb" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4267B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+    </div>
+
+    <!-- Floating WhatsApp Action -->
+    <a href="#" class="floating-wa-btn">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span>Fale pelo WhatsApp</span>
+    </a>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

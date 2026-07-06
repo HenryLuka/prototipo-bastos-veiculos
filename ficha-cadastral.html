@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="https://bastosveiculos.com.br/assets/img/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bastos Veículos | Ficha Cadastral</title>
+    <meta name="description" content="Preencha sua ficha cadastral e simule seu financiamento de veículo com a Bastos Veículos. Rápido, seguro e descomplicado.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/style.css" />
+
+    <style>
+      /* ---- Multi-step Form Styles ---- */
+      .ficha-page { padding: 120px 0 80px; min-height: 100vh; }
+      
+      .ficha-wrapper {
+        max-width: 700px;
+        margin: 0 auto;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 24px;
+        padding: 48px 56px;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      }
+
+      .ficha-title {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 32px;
+        letter-spacing: -0.5px;
+      }
+
+      /* Step Indicator */
+      .step-indicator {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 36px;
+      }
+
+      .step-bubble {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.4s ease;
+        border: 2px solid rgba(255,255,255,0.2);
+        color: var(--text-muted);
+        background: transparent;
+        position: relative;
+        cursor: default;
+      }
+      .step-bubble.active {
+        border-color: #4a6bff;
+        color: #4a6bff;
+        background: rgba(74,107,255,0.1);
+        box-shadow: 0 0 0 4px rgba(74,107,255,0.15);
+      }
+      .step-bubble.done {
+        background: #22c55e;
+        border-color: #22c55e;
+        color: white;
+      }
+      .step-bubble.done::after {
+        content: '';
+        display: block;
+        width: 12px;
+        height: 7px;
+        border-left: 2.5px solid white;
+        border-bottom: 2.5px solid white;
+        transform: rotate(-45deg) translateY(-2px);
+      }
+      .step-connector {
+        width: 32px;
+        height: 2px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 2px;
+        transition: 0.4s;
+      }
+      .step-connector.done { background: #22c55e; }
+
+      /* Form Divider */
+      .ficha-divider {
+        border: none;
+        border-top: 1px solid rgba(255,255,255,0.08);
+        margin: 0 0 32px 0;
+      }
+
+      /* Step Content */
+      .step-pane { display: none; animation: fadeInUp 0.35s ease; }
+      .step-pane.active { display: block; }
+
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      .step-section-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .step-section-title svg { color: #4a6bff; flex-shrink: 0; }
+
+      /* Field Groups */
+      .ficha-field {
+        margin-bottom: 22px;
+      }
+      .ficha-field label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .ficha-input {
+        width: 100%;
+        padding: 14px 18px;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 12px;
+        background: rgba(0,0,0,0.3);
+        color: white;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: all 0.3s;
+        box-sizing: border-box;
+        outline: none;
+      }
+      .ficha-input:focus {
+        border-color: #4a6bff;
+        background: rgba(0,0,0,0.5);
+        box-shadow: 0 0 0 3px rgba(74,107,255,0.2);
+      }
+      .ficha-input::placeholder { color: rgba(255,255,255,0.25); }
+
+      .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+      /* Radio groups */
+      .radio-group {
+        display: flex;
+        gap: 24px;
+        margin-top: 6px;
+        flex-wrap: wrap;
+      }
+      .radio-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        color: var(--text-light);
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+      .radio-label input[type="radio"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+        transition: 0.2s;
+        flex-shrink: 0;
+      }
+      .radio-label input[type="radio"]:checked {
+        border-color: #4a6bff;
+        background: #4a6bff;
+        box-shadow: inset 0 0 0 3px rgba(0,0,0,0.6);
+      }
+
+      /* Nav Buttons */
+      .ficha-nav {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 36px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+      .btn-ficha-prev,
+      .btn-ficha-next {
+        padding: 14px 36px;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        min-width: 140px;
+      }
+      .btn-ficha-next {
+        background: linear-gradient(135deg, #4a6bff, #7c3aed);
+        color: white;
+        box-shadow: 0 8px 20px rgba(74,107,255,0.35);
+      }
+      .btn-ficha-next:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(74,107,255,0.5);
+      }
+      .btn-ficha-prev {
+        background: transparent;
+        color: var(--text-light);
+        border: 1px solid rgba(255,255,255,0.15);
+      }
+      .btn-ficha-prev:hover {
+        background: rgba(255,255,255,0.06);
+        border-color: rgba(255,255,255,0.3);
+      }
+      .btn-ficha-submit {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: white;
+        padding: 14px 36px;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        min-width: 180px;
+        box-shadow: 0 8px 20px rgba(34,197,94,0.35);
+      }
+      .btn-ficha-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(34,197,94,0.5);
+      }
+
+      /* Captcha placeholder */
+      .captcha-placeholder {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 20px;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 12px;
+        background: rgba(0,0,0,0.2);
+        color: var(--text-light);
+        font-size: 0.9rem;
+        margin-bottom: 24px;
+      }
+      .captcha-checkbox {
+        width: 22px;
+        height: 22px;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 4px;
+        background: transparent;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .captcha-logo {
+        margin-left: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        opacity: 0.5;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+
+      /* Success State */
+      .success-pane {
+        text-align: center;
+        padding: 40px 20px;
+        display: none;
+        animation: fadeInUp 0.5s ease;
+      }
+      .success-pane.active { display: block; }
+      .success-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        box-shadow: 0 12px 30px rgba(34,197,94,0.4);
+      }
+      .success-pane h2 { font-size: 2rem; font-weight: 700; color: white; margin-bottom: 12px; }
+      .success-pane p { color: var(--text-muted); font-size: 1.05rem; max-width: 400px; margin: 0 auto 28px; }
+
+      @media (max-width: 768px) {
+        .ficha-wrapper { padding: 32px 24px; margin: 0 16px; }
+        .ficha-title { font-size: 1.7rem; }
+        .field-row-2 { grid-template-columns: 1fr; }
+        .step-connector { width: 16px; }
+        .step-bubble { width: 38px; height: 38px; font-size: 0.8rem; }
+      }
+    </style>
+  </head>
+  <body class="dark-theme">
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-container">
+        <a href="/" class="logo">
+          <img src="/logo.png" alt="Bastos Veículos">
+        </a>
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/sobre.html">Sobre</a>
+          <a href="/estoque.html">Veículos</a>
+          <a href="/ficha-cadastral.html" class="active">Ficha Cadastral</a>
+          <a href="/contato.html">Contato</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="/contato.html" class="btn btn-outline">Fale Conosco</a>
+        </div>
+        <button class="mobile-menu-btn" aria-label="Abrir Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+      <button class="close-menu-btn" aria-label="Fechar Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <nav class="mobile-nav-links">
+        <a href="/">Home</a>
+        <a href="/sobre.html">Sobre</a>
+        <a href="/estoque.html">Veículos</a>
+        <a href="/ficha-cadastral.html" class="active">Ficha Cadastral</a>
+        <a href="/contato.html">Contato</a>
+      </nav>
+    </div>
+
+    <!-- Main Form Section -->
+    <main class="ficha-page">
+      <div class="container">
+        <div class="ficha-wrapper">
+
+          <h1 class="ficha-title">Ficha Cadastral</h1>
+
+          <!-- Step Indicator -->
+          <div class="step-indicator" id="stepIndicator">
+            <div class="step-bubble active" id="bubble-1">1</div>
+            <div class="step-connector" id="conn-1-2"></div>
+            <div class="step-bubble" id="bubble-2">2</div>
+            <div class="step-connector" id="conn-2-3"></div>
+            <div class="step-bubble" id="bubble-3">3</div>
+            <div class="step-connector" id="conn-3-4"></div>
+            <div class="step-bubble" id="bubble-4">4</div>
+            <div class="step-connector" id="conn-4-5"></div>
+            <div class="step-bubble" id="bubble-5">5</div>
+          </div>
+
+          <hr class="ficha-divider">
+
+          <!-- ===== STEP 1 — Dados Pessoais ===== -->
+          <div class="step-pane active" id="step-1">
+            <h2 class="step-section-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              Dados Pessoais
+            </h2>
+
+            <div class="ficha-field">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" class="ficha-input" placeholder="Seu nome completo">
+            </div>
+
+            <div class="field-row-2">
+              <div class="ficha-field">
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" class="ficha-input" placeholder="000.000.000-00" maxlength="14">
+              </div>
+              <div class="ficha-field">
+                <label for="rg">RG</label>
+                <input type="text" id="rg" class="ficha-input" placeholder="00.000.000-0">
+              </div>
+            </div>
+
+            <div class="ficha-field">
+              <label for="nascimento">Data de Nascimento</label>
+              <input type="text" id="nascimento" class="ficha-input" placeholder="DD/MM/AAAA" maxlength="10">
+            </div>
+
+            <div class="ficha-field">
+              <label for="celular">Celular / WhatsApp</label>
+              <input type="tel" id="celular" class="ficha-input" placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="ficha-field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" class="ficha-input" placeholder="seu@email.com">
+            </div>
+
+            <div class="ficha-field">
+              <label>Possui Carteira Nacional de Habilitação? (CNH)</label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="cnh" value="sim" checked> Sim</label>
+                <label class="radio-label"><input type="radio" name="cnh" value="nao"> Não</label>
+              </div>
+            </div>
+
+            <div class="ficha-field">
+              <label>Possui algum tipo de Restrição?</label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="restricao" value="serasa" checked> Serasa/SPC</label>
+                <label class="radio-label"><input type="radio" name="restricao" value="outro"> Outro</label>
+                <label class="radio-label"><input type="radio" name="restricao" value="nenhuma"> Nenhuma</label>
+              </div>
+            </div>
+
+            <div class="ficha-field">
+              <label>Tem/Teve algum tipo de Financiamento em seu nome?</label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="financiamento-anterior" value="sim"> Sim</label>
+                <label class="radio-label"><input type="radio" name="financiamento-anterior" value="nao" checked> Não</label>
+              </div>
+            </div>
+
+            <div class="ficha-nav">
+              <button class="btn-ficha-next" onclick="goToStep(2)">Próximo →</button>
+            </div>
+          </div>
+
+          <!-- ===== STEP 2 — Endereço ===== -->
+          <div class="step-pane" id="step-2">
+            <h2 class="step-section-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              Endereço
+            </h2>
+
+            <div class="ficha-field">
+              <label for="cep">CEP</label>
+              <input type="text" id="cep" class="ficha-input" placeholder="00000-000" maxlength="9">
+            </div>
+
+            <div class="ficha-field">
+              <label for="rua">Rua</label>
+              <input type="text" id="rua" class="ficha-input" placeholder="Nome da rua">
+            </div>
+
+            <div class="field-row-2">
+              <div class="ficha-field">
+                <label for="numero">Número</label>
+                <input type="text" id="numero" class="ficha-input" placeholder="Nº">
+              </div>
+              <div class="ficha-field">
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" class="ficha-input" placeholder="Bairro">
+              </div>
+            </div>
+
+            <div class="ficha-field">
+              <label for="cidade">Cidade</label>
+              <input type="text" id="cidade" class="ficha-input" placeholder="Estado - Cidade">
+            </div>
+
+            <div class="ficha-field">
+              <label for="complemento">Complemento</label>
+              <input type="text" id="complemento" class="ficha-input" placeholder="Apto, Bloco, etc. (opcional)">
+            </div>
+
+            <div class="ficha-nav">
+              <button class="btn-ficha-prev" onclick="goToStep(1)">← Anterior</button>
+              <button class="btn-ficha-next" onclick="goToStep(3)">Próximo →</button>
+            </div>
+          </div>
+
+          <!-- ===== STEP 3 — Dados Profissionais ===== -->
+          <div class="step-pane" id="step-3">
+            <h2 class="step-section-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              Dados Profissionais
+            </h2>
+
+            <div class="ficha-field">
+              <label for="profissao">Profissão</label>
+              <input type="text" id="profissao" class="ficha-input" placeholder="Sua profissão">
+            </div>
+
+            <div class="ficha-field">
+              <label for="cargo">Cargo</label>
+              <input type="text" id="cargo" class="ficha-input" placeholder="Seu cargo atual">
+            </div>
+
+            <div class="ficha-field">
+              <label for="renda">Renda Mensal</label>
+              <input type="text" id="renda" class="ficha-input" placeholder="R$ 0,00">
+            </div>
+
+            <div class="ficha-nav">
+              <button class="btn-ficha-prev" onclick="goToStep(2)">← Anterior</button>
+              <button class="btn-ficha-next" onclick="goToStep(4)">Próximo →</button>
+            </div>
+          </div>
+
+          <!-- ===== STEP 4 — Referências ===== -->
+          <div class="step-pane" id="step-4">
+            <h2 class="step-section-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Referências
+            </h2>
+
+            <div class="ficha-field">
+              <label for="ref-pessoal">Pessoal (Nome)</label>
+              <input type="text" id="ref-pessoal" class="ficha-input" placeholder="Nome de uma referência pessoal">
+            </div>
+
+            <div class="ficha-field">
+              <label for="ref-tel">Telefone da Referência</label>
+              <input type="tel" id="ref-tel" class="ficha-input" placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="ficha-field">
+              <label for="banco">Banco</label>
+              <input type="text" id="banco" class="ficha-input" placeholder="Nome do seu banco">
+            </div>
+
+            <div class="field-row-2">
+              <div class="ficha-field">
+                <label for="agencia">Agência</label>
+                <input type="text" id="agencia" class="ficha-input" placeholder="0000">
+              </div>
+              <div class="ficha-field">
+                <label for="conta">Conta Corrente</label>
+                <input type="text" id="conta" class="ficha-input" placeholder="00000-0">
+              </div>
+            </div>
+
+            <div class="ficha-field">
+              <label for="gerente">Nome do seu Gerente</label>
+              <input type="text" id="gerente" class="ficha-input" placeholder="Nome do gerente bancário">
+            </div>
+
+            <div class="ficha-nav">
+              <button class="btn-ficha-prev" onclick="goToStep(3)">← Anterior</button>
+              <button class="btn-ficha-next" onclick="goToStep(5)">Próximo →</button>
+            </div>
+          </div>
+
+          <!-- ===== STEP 5 — Bem a ser Financiado ===== -->
+          <div class="step-pane" id="step-5">
+            <h2 class="step-section-title">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              Descrição do Bem a ser Financiado
+            </h2>
+
+            <div class="field-row-2">
+              <div class="ficha-field">
+                <label for="veiculo-marca">Marca</label>
+                <input type="text" id="veiculo-marca" class="ficha-input" placeholder="Ex: Volkswagen">
+              </div>
+              <div class="ficha-field">
+                <label for="veiculo-modelo">Modelo</label>
+                <input type="text" id="veiculo-modelo" class="ficha-input" placeholder="Ex: T-Cross">
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="ficha-field">
+                <label for="veiculo-ano">Ano</label>
+                <input type="text" id="veiculo-ano" class="ficha-input" placeholder="2023/2024" maxlength="9">
+              </div>
+              <div class="ficha-field">
+                <label for="veiculo-combustivel">Combustível</label>
+                <input type="text" id="veiculo-combustivel" class="ficha-input" placeholder="Flex, Gasolina, etc.">
+              </div>
+            </div>
+
+            <div class="ficha-field">
+              <label for="entrada">Valor de sua Entrada</label>
+              <input type="text" id="entrada" class="ficha-input" placeholder="R$ 0,00">
+            </div>
+
+            <!-- Captcha Placeholder -->
+            <div class="captcha-placeholder">
+              <input type="checkbox" class="captcha-checkbox" id="captcha-check">
+              <label for="captcha-check" style="cursor: pointer;">Não sou um robô</label>
+              <div class="captcha-logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path d="M14 6v8l4 4" stroke="#4a6bff" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>reCAPTCHA</span>
+                <span>Privacidade - Termos</span>
+              </div>
+            </div>
+
+            <div class="ficha-nav">
+              <button class="btn-ficha-prev" onclick="goToStep(4)">← Anterior</button>
+              <button class="btn-ficha-submit" onclick="submitForm()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle; margin-right:8px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Enviar Ficha
+              </button>
+            </div>
+          </div>
+
+          <!-- ===== SUCCESS ===== -->
+          <div class="success-pane" id="success-pane">
+            <div class="success-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h2>Ficha Enviada!</h2>
+            <p>Recebemos seus dados com sucesso. Nossa equipe entrará em contato em breve para dar continuidade ao seu financiamento.</p>
+            <a href="/estoque.html" class="btn btn-primary" style="display:inline-block; text-decoration:none;">Ver mais veículos</a>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-minimal">
+          <div class="footer-brand">
+            <img src="/logo.png" alt="Bastos Veículos" style="height: 48px; filter: brightness(0) invert(1);">
+            <p>Tradição e credibilidade no mercado automobilístico. O seu próximo carro está aqui.</p>
+          </div>
+          <div class="footer-social-minimal">
+            <a href="#" class="icon-ig" title="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="#" class="icon-fb" title="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#" class="icon-wa" title="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+          </div>
+        </div>
+        <div class="footer-bottom-bar">
+          <nav class="footer-nav">
+            <a href="/">HOME</a>
+            <a href="/sobre.html">SOBRE</a>
+            <a href="/estoque.html">VEÍCULOS</a>
+            <a href="/ficha-cadastral.html">FICHA CADASTRAL</a>
+            <a href="/contato.html">CONTATO</a>
+          </nav>
+          <p>Bastos Veículos © 2026 - Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Social Bar -->
+    <div class="floating-social-sidebar">
+      <a href="#" class="side-ig" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+      <a href="#" class="side-fb" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4267B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+    </div>
+
+    <!-- Floating WhatsApp Action -->
+    <a href="#" class="floating-wa-btn">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span>Fale pelo WhatsApp</span>
+    </a>
+
+    <script>
+      // ---- Multi-step Navigation ----
+      let currentStep = 1;
+      const totalSteps = 5;
+
+      function goToStep(step) {
+        // Hide current step pane
+        document.getElementById('step-' + currentStep).classList.remove('active');
+
+        // Update bubbles and connectors
+        if (step > currentStep) {
+          // Mark previous steps as done
+          for (let i = currentStep; i < step; i++) {
+            const bubble = document.getElementById('bubble-' + i);
+            bubble.classList.remove('active');
+            bubble.classList.add('done');
+            bubble.textContent = '';
+            if (i < totalSteps) {
+              document.getElementById('conn-' + i + '-' + (i + 1)).classList.add('done');
+            }
+          }
+        } else {
+          // Going back — un-done steps
+          for (let i = step; i <= currentStep; i++) {
+            const bubble = document.getElementById('bubble-' + i);
+            bubble.classList.remove('done', 'active');
+            bubble.textContent = i;
+            if (i < totalSteps && i >= step) {
+              const conn = document.getElementById('conn-' + i + '-' + (i + 1));
+              if (conn) conn.classList.remove('done');
+            }
+          }
+        }
+
+        currentStep = step;
+
+        // Show new step
+        document.getElementById('step-' + currentStep).classList.add('active');
+        document.getElementById('bubble-' + currentStep).classList.add('active');
+        document.getElementById('bubble-' + currentStep).classList.remove('done');
+
+        // Scroll to top of form
+        document.querySelector('.ficha-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function submitForm() {
+        // Hide all steps and show success
+        document.getElementById('step-5').classList.remove('active');
+        for (let i = 1; i <= 5; i++) {
+          const bubble = document.getElementById('bubble-' + i);
+          bubble.classList.remove('active');
+          bubble.classList.add('done');
+          bubble.textContent = '';
+          if (i < 5) document.getElementById('conn-' + i + '-' + (i + 1)).classList.add('done');
+        }
+        document.getElementById('success-pane').classList.add('active');
+        document.getElementById('stepIndicator').style.display = 'none';
+        document.querySelector('.ficha-divider').style.display = 'none';
+        document.querySelector('.ficha-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // ---- CPF Mask ----
+      document.getElementById('cpf').addEventListener('input', function(e) {
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length > 3) v = v.slice(0,3) + '.' + v.slice(3);
+        if (v.length > 7) v = v.slice(0,7) + '.' + v.slice(7);
+        if (v.length > 11) v = v.slice(0,11) + '-' + v.slice(11);
+        e.target.value = v.slice(0, 14);
+      });
+
+      // ---- Date Mask ----
+      document.getElementById('nascimento').addEventListener('input', function(e) {
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length > 2) v = v.slice(0,2) + '/' + v.slice(2);
+        if (v.length > 5) v = v.slice(0,5) + '/' + v.slice(5);
+        e.target.value = v.slice(0, 10);
+      });
+
+      // ---- CEP Mask ----
+      document.getElementById('cep').addEventListener('input', function(e) {
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length > 5) v = v.slice(0,5) + '-' + v.slice(5);
+        e.target.value = v.slice(0, 9);
+      });
+    </script>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

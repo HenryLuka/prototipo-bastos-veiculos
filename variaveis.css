@@ -1,0 +1,12 @@
+:root {
+--main-bg-color: #000000;
+--main-primary-color: #5e5c64;
+--main-secondary-color: #ffffff;
+--main-text-color: #ffffff;
+--header-background-color: #000000;
+--header-text-color: #ffffff;
+--footer-background-color: #000000;
+--car-card-max-height: 90px !important;
+--car-card-max-width-px: 260px;
+--car-card-max-width-percent: 44% !important;
+}
